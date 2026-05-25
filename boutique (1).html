@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleShop – Boutique en ligne</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES DE COULEURS
+       Palette cohérente pour toute la page
+    ============================================================ */
+    :root {
+      --primary: #2c3e50;      /* Bleu nuit — couleur principale */
+      --accent: #e74c3c;       /* Rouge — boutons et accents */
+      --accent-hover: #c0392b; /* Rouge foncé au survol */
+      --light-bg: #f7f7f7;     /* Fond clair pour les sections */
+      --white: #ffffff;
+      --text-muted: #777;
+    }
+
+    /* ============================================================
+       RESET & GLOBAL
+    ============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      color: #333;
+      background-color: var(--white);
+    }
+
+    /* Scroll fluide lors des clics sur les liens de navigation */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ============================================================
+       NAVBAR — barre de navigation fixe en haut
+    ============================================================ */
+    .navbar {
+      background-color: var(--primary) !important;
+      padding: 14px 0;
+      /* Reste visible lors du défilement */
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    /* Nom de la boutique à gauche */
+    .navbar-brand {
+      color: var(--white) !important;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .navbar-brand span {
+      color: var(--accent); /* Lettre "S" en rouge */
+    }
+
+    /* Liens de navigation */
+    .nav-link {
+      color: #ccc !important;
+      margin-left: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    /* Icône panier dans la navbar */
+    .cart-icon {
+      color: var(--white);
+      font-size: 1.2rem;
+      position: relative;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background-color: var(--accent);
+      color: white;
+      font-size: 0.65rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       HERO — section d'accueil avec image de fond
+    ============================================================ */
+    #accueil {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Image de fond avec assombrissement */
+    #accueil::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35);
+      z-index: 0;
+    }
+
+    /* Contenu centré au-dessus de l'image */
+    #accueil .hero-content {
+      position: relative;
+      z-index: 1;
+      color: var(--white);
+    }
+
+    #accueil .hero-tag {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    #accueil h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    #accueil p {
+      font-size: 1.1rem;
+      color: #ddd;
+      margin-bottom: 32px;
+    }
+
+    /* ============================================================
+       BOUTONS PERSONNALISÉS
+    ============================================================ */
+
+    /* Bouton principal rouge */
+    .btn-shop {
+      background-color: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 12px 32px;
+      font-size: 1rem;
+      border-radius: 3px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-shop:hover {
+      background-color: var(--accent-hover);
+      color: var(--white);
+    }
+
+    /* Bouton contour blanc (hero) */
+    .btn-outline-white {
+      border: 2px solid var(--white);
+      color: var(--white);
+      background: transparent;
+      padding: 10px 28px;
+      font-size: 1rem;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-white:hover {
+      background-color: var(--white);
+      color: var(--primary);
+    }
+
+    /* Bouton "Acheter maintenant" sur les cartes produit */
+    .btn-buy {
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      width: 100%;
+      padding: 10px;
+      border-radius: 3px;
+      font-size: 0.92rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-buy:hover {
+      background-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* ============================================================
+       SECTIONS — espacement et titres
+    ============================================================ */
+    section {
+      padding: 75px 0;
+    }
+
+    /* Titre centré avec ligne de couleur */
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    /* Ligne de séparation rouge sous le titre */
+    .red-line {
+      width: 48px;
+      height: 3px;
+      background-color: var(--accent);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       SECTION PRODUITS
+    ============================================================ */
+    #produits {
+      background-color: var(--light-bg);
+    }
+
+    /* Carte produit */
+    .product-card {
+      border: none !important;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    /* Légère élévation au survol */
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+    }
+
+    /* Image fixe — même hauteur pour toutes les cartes */
+    .product-card .card-img-top {
+      height: 230px;
+      object-fit: cover;
+      width: 100%;
+      display: block;
+    }
+
+    /* Badge de catégorie sur l'image */
+    .product-wrapper {
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    /* Corps de la carte */
+    .product-card .card-body {
+      padding: 18px 20px 20px;
+      background-color: var(--white);
+    }
+
+    .product-card .card-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .product-card .card-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Prix du produit */
+    .product-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    /* ============================================================
+       SECTION AVANTAGES (Pourquoi nous choisir)
+    ============================================================ */
+    #avantages {
+      background-color: var(--white);
+    }
+
+    .avantage-box {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .avantage-box i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .avantage-box h5 {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .avantage-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       BANDEAU PROMO
+    ============================================================ */
+    #promo {
+      background-color: var(--accent);
+      padding: 50px 0;
+      text-align: center;
+      color: var(--white);
+    }
+
+    #promo h2 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    #promo p {
+      font-size: 1rem;
+      margin-bottom: 24px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background-color: var(--primary);
+      color: #aaa;
+      padding: 32px 0;
+      text-align: center;
+    }
+
+    footer .brand-footer {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    footer .brand-footer span {
+      color: var(--accent);
+    }
+
+    /* Icônes réseaux sociaux */
+    footer .social-icons a {
+      color: #aaa;
+      font-size: 1.2rem;
+      margin: 0 8px;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer .social-icons a:hover {
+      color: var(--accent);
+    }
+
+    footer .copyright {
+      font-size: 0.82rem;
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       MEDIA QUERIES — Responsive
+       Adaptation pour tablettes et mobiles
+    ============================================================ */
+
+    /* Tablette (max 768px) */
+    @media (max-width: 768px) {
+      #accueil h1 {
+        font-size: 2.2rem;
+      }
+
+      #accueil p {
+        font-size: 1rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* Mobile (max 576px) */
+    @media (max-width: 576px) {
+      #accueil h1 {
+        font-size: 1.8rem;
+      }
+
+      .btn-shop, .btn-outline-white {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .avantage-box {
+        padding: 20px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR — navigation fixe en haut de page
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+      <!-- Nom de la boutique (logo texte) -->
+      <a class="navbar-brand" href="#accueil">
+        <span>S</span>tyleShop
+      </a>
+
+      <!-- Bouton hamburger pour mobile -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Liens de navigation + icône panier -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#produits">Produits</a></li>
+          <li class="nav-item"><a class="nav-link" href="#avantages">Avantages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <!-- Icône panier -->
+          <li class="nav-item ms-3">
+            <a href="#" class="cart-icon position-relative">
+              <i class="bi bi-bag text-white fs-5"></i>
+              <span class="cart-badge">3</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       SECTION HERO — accueil avec image de fond
+  ============================================================ -->
+  <section id="accueil">
+    <div class="hero-content container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+          <!-- Sous-titre discret -->
+          <p class="hero-tag">Nouvelle collection 2025</p>
+          <!-- Titre principal -->
+          <h1>Mode, Style &amp;<br>Élégance à votre portée</h1>
+          <!-- Description courte -->
+          <p>Découvrez notre sélection de produits tendance,<br>livrés chez vous en 24h.</p>
+          <!-- Boutons d'action -->
+          <a href="#produits" class="btn btn-shop me-2">Voir les produits</a>
+          <a href="#avantages" class="btn btn-outline-white">En savoir plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION PRODUITS — grille Bootstrap col-lg-3 / col-md-6
+       Minimum 4 fiches produits avec image, nom, description, prix
+  ============================================================ -->
+  <section id="produits">
+    <div class="container">
+
+      <!-- Titre de la section -->
+      <div class="section-title">
+        <h2>Nos Produits</h2>
+        <div class="red-line"></div>
+        <p class="mt-3">Sélection de la semaine — qualité garantie</p>
+      </div>
+
+      <!-- Grille des produits -->
+      <div class="row g-4">
+
+        <!-- Produit 1 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <!-- Badge catégorie -->
+              <span class="product-badge">Nouveau</span>
+              <!-- Image du produit -->
+              <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&q=80"
+                   class="card-img-top" alt="Veste tendance" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <!-- Nom du produit -->
+              <h5 class="card-title">Veste Tendance</h5>
+              <!-- Description courte -->
+              <p class="card-text flex-grow-1">Veste légère en coton premium, coupe slim, disponible en 3 couleurs.</p>
+              <!-- Prix -->
+              <p class="product-price">89,900 DT</p>
+              <!-- Bouton acheter -->
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 2 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Best-seller</span>
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+                   class="card-img-top" alt="Sneakers Urban" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Sneakers Urban</h5>
+              <p class="card-text flex-grow-1">Chaussures de sport légères et confortables, semelle amortissante.</p>
+              <p class="product-price">129,000 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 3 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Promo</span>
+              <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80"
+                   class="card-img-top" alt="Sac à main cuir" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Sac Cuir Élégant</h5>
+              <p class="card-text flex-grow-1">Sac à main en cuir véritable, grand compartiment, fermeture dorée.</p>
+              <p class="product-price">199,000 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 4 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Limité</span>
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"
+                   class="card-img-top" alt="Montre classique" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Montre Classique</h5>
+              <p class="card-text flex-grow-1">Montre analogique cadran minimaliste, bracelet cuir, étanche 30m.</p>
+              <p class="product-price">249,500 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 5 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Nouveau</span>
+              <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&q=80"
+                   class="card-img-top" alt="Lunettes de soleil" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Lunettes Soleil</h5>
+              <p class="card-text flex-grow-1">Monture acétate légère, verres polarisants protection UV400.</p>
+              <p class="product-price">59,900 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 6 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Popular</span>
+              <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80"
+                   class="card-img-top" alt="Blouson hiver" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Blouson Hiver</h5>
+              <p class="card-text flex-grow-1">Blouson chaud doublé polaire, coupe moderne, imperméable.</p>
+              <p class="product-price">159,000 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 7 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Promo</span>
+              <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80"
+                   class="card-img-top" alt="Casquette sport" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Casquette Sport</h5>
+              <p class="card-text flex-grow-1">Casquette réglable en coton respirant, broderie premium.</p>
+              <p class="product-price">29,900 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produit 8 -->
+        <div class="col-lg-3 col-md-6">
+          <div class="card product-card shadow-sm h-100">
+            <div class="product-wrapper">
+              <span class="product-badge">Nouveau</span>
+              <img src="https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=500&q=80"
+                   class="card-img-top" alt="Parfum luxe" />
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Parfum Luxe</h5>
+              <p class="card-text flex-grow-1">Eau de parfum 100ml, notes boisées et florales, longue tenue.</p>
+              <p class="product-price">119,000 DT</p>
+              <button class="btn btn-buy">
+                <i class="bi bi-bag-plus me-1"></i> Acheter maintenant
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row produits -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION AVANTAGES — icônes + texte court (3 colonnes)
+  ============================================================ -->
+  <section id="avantages">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Pourquoi nous choisir ?</h2>
+        <div class="red-line"></div>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Avantage 1 -->
+        <div class="col-md-4">
+          <div class="avantage-box">
+            <i class="bi bi-truck"></i>
+            <h5>Livraison rapide</h5>
+            <p>Livraison gratuite en 24h sur toute la Tunisie pour toute commande supérieure à 100 DT.</p>
+          </div>
+        </div>
+
+        <!-- Avantage 2 -->
+        <div class="col-md-4">
+          <div class="avantage-box">
+            <i class="bi bi-shield-check"></i>
+            <h5>Paiement sécurisé</h5>
+            <p>Toutes vos transactions sont protégées par un chiffrement SSL de niveau bancaire.</p>
+          </div>
+        </div>
+
+        <!-- Avantage 3 -->
+        <div class="col-md-4">
+          <div class="avantage-box">
+            <i class="bi bi-arrow-return-left"></i>
+            <h5>Retours gratuits</h5>
+            <p>Vous n'êtes pas satisfait ? Retournez votre commande sous 30 jours, sans frais.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       BANDEAU PROMO — appel à l'action
+  ============================================================ -->
+  <section id="promo">
+    <div class="container">
+      <h2>-20% sur votre première commande</h2>
+      <p>Inscrivez-vous à notre newsletter et recevez votre code promo immédiatement.</p>
+      <!-- Formulaire newsletter inline -->
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Votre adresse e-mail" />
+            <button class="btn btn-dark px-4">S'inscrire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION CONTACT — formulaire simple
+  ============================================================ -->
+  <section id="contact" style="background-color: var(--light-bg);">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Nous contacter</h2>
+        <div class="red-line"></div>
+        <p class="mt-3">Une question ? Notre équipe vous répond sous 24h.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+          <div class="card border-0 shadow-sm p-4">
+            <form>
+              <!-- Nom -->
+              <div class="mb-3">
+                <label class="form-label fw-bold">Nom complet</label>
+                <input type="text" class="form-control" placeholder="Votre nom" />
+              </div>
+              <!-- Email -->
+              <div class="mb-3">
+                <label class="form-label fw-bold">Adresse e-mail</label>
+                <input type="email" class="form-control" placeholder="votre@email.com" />
+              </div>
+              <!-- Sujet -->
+              <div class="mb-3">
+                <label class="form-label fw-bold">Sujet</label>
+                <select class="form-select">
+                  <option value="" selected disabled>Choisissez un sujet...</option>
+                  <option>Question sur un produit</option>
+                  <option>Suivi de commande</option>
+                  <option>Retour / Remboursement</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <!-- Message -->
+              <div class="mb-4">
+                <label class="form-label fw-bold">Message</label>
+                <textarea class="form-control" rows="4" placeholder="Votre message..."></textarea>
+              </div>
+              <!-- Bouton -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-shop">Envoyer le message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER — logo, réseaux sociaux, copyright
+  ============================================================ -->
+  <footer>
+    <div class="container">
+
+      <!-- Logo texte -->
+      <div class="brand-footer"><span>S</span>tyleShop</div>
+
+      <!-- Liens rapides -->
+      <div class="mb-3">
+        <a href="#accueil" class="text-muted text-decoration-none me-3 small">Accueil</a>
+        <a href="#produits" class="text-muted text-decoration-none me-3 small">Produits</a>
+        <a href="#avantages" class="text-muted text-decoration-none me-3 small">Avantages</a>
+        <a href="#contact" class="text-muted text-decoration-none small">Contact</a>
+      </div>
+
+      <!-- Icônes réseaux sociaux -->
+      <div class="social-icons">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-tiktok"></i></a>
+      </div>
+
+      <!-- Copyright -->
+      <p class="copyright">&copy; 2025 StyleShop. Tous droits réservés.</p>
+
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS (pour navbar collapse, etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
